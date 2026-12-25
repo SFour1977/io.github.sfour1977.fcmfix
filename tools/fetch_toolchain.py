@@ -13,6 +13,7 @@ import ssl
 import sys
 import tarfile
 import time
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -85,9 +86,11 @@ def download(item):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
-                # 有些地址本身不带扩展名（如 Adoptium 的 …?project=jdk），看跳转后的最终地址
-                final_url = (r.geturl() or url).split("?", 1)[0]
-                suffix = ".tar.gz" if final_url.endswith(".tar.gz") else ".zip"
+                # 有些地址本身不带扩展名（如 Adoptium 的 …?project=jdk），看跳转后的最终地址；
+                # GitHub release 资源把真实文件名放在 query 里（…filename=OpenJDK….tar.gz），
+                # 要解码整条地址后再判断，不能只砍掉 ? 之后的路径。
+                final_url = urllib.parse.unquote(r.geturl() or url).lower()
+                suffix = ".tar.gz" if ".tar.gz" in final_url else ".zip"
                 dest = os.path.join(TC, name + suffix)
                 tmp = dest + ".part"
                 total = int(r.headers.get("Content-Length") or 0)
