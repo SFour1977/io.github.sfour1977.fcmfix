@@ -25,7 +25,7 @@ TC = os.environ.get("HONOR_FCMFIX_TOOLCHAIN") or os.path.join(ROOT, "_toolchain"
 IS_WIN = os.name == "nt"
 EXE = ".exe" if IS_WIN else ""
 
-PKG = "com.honorfcm.fix"
+PKG = "io.github.sfour1977.fcmfix"
 MIN_SDK = "30"
 TARGET_SDK = "34"
 
@@ -36,7 +36,7 @@ KS_ALIAS = os.environ.get("HONOR_FCMFIX_KS_ALIAS", "honorfcmfix")
 
 def read_version():
     """版本号只有一个来源：BuildInfo.java。"""
-    src = os.path.join(APP, "java", "com", "honorfcm", "fix", "BuildInfo.java")
+    src = os.path.join(APP, "java", "io", "github", "sfour1977", "fcmfix", "BuildInfo.java")
     text = open(src, encoding="utf-8").read()
     name = re.search(r'VERSION_NAME\s*=\s*"([^"]+)"', text).group(1)
     code = re.search(r"VERSION_CODE\s*=\s*(\d+)", text).group(1)

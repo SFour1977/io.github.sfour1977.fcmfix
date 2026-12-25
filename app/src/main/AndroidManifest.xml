@@ -7,9 +7,9 @@
 
     <!-- 只给 system_server 用（它持 SYSTEM_UID，签名级权限对它放行）；第三方 App 伪造不了切网请求 -->
     <permission
-        android:name="com.honorfcm.fix.permission.NET_SWITCH"
+        android:name="io.github.sfour1977.fcmfix.permission.NET_SWITCH"
         android:protectionLevel="signature" />
-    <uses-permission android:name="com.honorfcm.fix.permission.NET_SWITCH" />
+    <uses-permission android:name="io.github.sfour1977.fcmfix.permission.NET_SWITCH" />
 
     <application
         android:allowBackup="false"
@@ -34,7 +34,7 @@
             android:resource="@array/xposed_scope" />
 
         <activity
-            android:name="com.honorfcm.fix.MainActivity"
+            android:name="io.github.sfour1977.fcmfix.MainActivity"
             android:exported="true"
             android:label="@string/app_name">
             <intent-filter>
@@ -44,7 +44,7 @@
         </activity>
 
         <receiver
-            android:name="com.honorfcm.fix.BootReceiver"
+            android:name="io.github.sfour1977.fcmfix.BootReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -54,17 +54,17 @@
 
         <!-- system_server 直接来拉配置；只读，不依赖广播发送方身份 -->
         <provider
-            android:name="com.honorfcm.fix.ConfigProvider"
-            android:authorities="com.honorfcm.fix.config"
+            android:name="io.github.sfour1977.fcmfix.ConfigProvider"
+            android:authorities="io.github.sfour1977.fcmfix.config"
             android:exported="true" />
 
         <!-- 关键环节切网：system_server 没权限时广播过来，由本 App 用 root 执行 svc -->
         <receiver
-            android:name="com.honorfcm.fix.NetSwitchReceiver"
+            android:name="io.github.sfour1977.fcmfix.NetSwitchReceiver"
             android:exported="true"
-            android:permission="com.honorfcm.fix.permission.NET_SWITCH">
+            android:permission="io.github.sfour1977.fcmfix.permission.NET_SWITCH">
             <intent-filter>
-                <action android:name="com.honorfcm.fix.action.NET_SWITCH_REQUEST" />
+                <action android:name="io.github.sfour1977.fcmfix.action.NET_SWITCH_REQUEST" />
             </intent-filter>
         </receiver>
     </application>

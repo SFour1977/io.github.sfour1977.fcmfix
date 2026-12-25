@@ -2,6 +2,16 @@
 
 > 时间倒序，最新的在最上面。
 
+**1.0.36（2026-12-25）—— 更换包名为 io.github.sfour1977.fcmfix**
+
+- 为了上架 LSPosed 官方模块仓库，applicationId 从 `com.honorfcm.fix` 改为 `io.github.sfour1977.fcmfix`
+  （LSPosed 收录要求包名归属可验证：`io.github.<用户名>.*` 前缀，或在自有域名根域配 TXT 记录）。
+- Java 包路径、AndroidManifest 组件名、签名级权限、ContentProvider authority、广播 action 同步改为
+  `io.github.sfour1977.fcmfix`；`tools/build.py` 的 `PKG` 与 `tools/check_apk.py` 的清单校验同步更新。
+- 功能与 1.0.35 完全一致（同为 test20 基线）。签名沿用同一密钥。
+- 包名不同属于两个应用：**先卸载旧版 `com.honorfcm.fix` 再装本版**，在 LSPosed 里重新启用并勾选系统框架，重启手机。
+- 版本 1.0.36 / versionCode 60。
+
 **1.0.35（2026-12-25）—— 源码整理，无功能变化**
 
 - 删除已停用的实验类 `PowerLie`（对 GMS 谎报屏幕/Doze）与 `ScreenPulse`（亮屏脉冲），正式版不再携带测试分支代码。

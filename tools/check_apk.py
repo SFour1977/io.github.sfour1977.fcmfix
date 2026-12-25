@@ -30,8 +30,8 @@ MANIFEST_EXPECT = [
     "xposedmodname",
     "xposeddescription",
     "xposedminversion",
-    "com.honorfcm.fix.MainActivity",
-    "com.honorfcm.fix.BootReceiver",
+    "io.github.sfour1977.fcmfix.MainActivity",
+    "io.github.sfour1977.fcmfix.BootReceiver",
 ]
 
 

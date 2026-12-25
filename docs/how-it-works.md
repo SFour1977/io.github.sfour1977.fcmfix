@@ -392,11 +392,11 @@ wakelock 解决深度休眠导致的计时漂移：缺失期间每 3 分钟唤�
      禁止“网络已连接”回调清零缺失计时或取消唤醒。这样即使深切网不是由闹钟触发，
      也不会在恢复网络后把线程交给系统休眠。
 2. **直接切失败**（`SecurityException` / ROM 拦 / 方法被删）→ 发
-   `com.honorfcm.fix.action.NET_SWITCH_REQUEST` 给模块 App，App 用 root 执行
+   `io.github.sfour1977.fcmfix.action.NET_SWITCH_REQUEST` 给模块 App，App 用 root 执行
    `svc wifi disable; sleep 12; svc wifi enable; sleep 10`（移动数据同理）——
    和 system_server 深切网一样保留断开时间和恢复等待，不再使用 3 秒闪断。
 
-App 侧 `NetSwitchReceiver` 由签名级权限 `com.honorfcm.fix.permission.NET_SWITCH` 保护：
+App 侧 `NetSwitchReceiver` 由签名级权限 `io.github.sfour1977.fcmfix.permission.NET_SWITCH` 保护：
 system_server（uid 1000）能发，第三方 App 伪造不了。没有给 App 授权 root 时只留一行失败日志，
 不影响模块其它功能。
 

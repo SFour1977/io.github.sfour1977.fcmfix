@@ -3,8 +3,8 @@
 修 **MagicOS（国行）把 Google Play 服务（GMS）冻掉 / 掐网 / 掐 wakelock / 缓闹钟** 导致的
 FCM 推送收不到、夜间长连接保不住的问题。需要 **Root + LSPosed**，作用域只勾 **系统框架（`android`）**。
 
-- 包名：`com.honorfcm.fix`
-- 当前版本：**1.0.35**（versionCode 59）· 更新记录见 [CHANGELOG.md](CHANGELOG.md)
+- 包名：`io.github.sfour1977.fcmfix`
+- 当前版本：**1.0.36**（versionCode 60）· 更新记录见 [CHANGELOG.md](CHANGELOG.md)
 - 适配：`MagicOS 11.0.0.110`（Android 17 / SDK 37，荣耀 Magic6 Pro `BVL-AN16`），minSdk 30
 - 作者：**酷安：白水加糖注汽**
 - 参考：[kooritea/fcmfix](https://github.com/kooritea/fcmfix)（MIT）、[FCMFix ColorOS](https://modules.lsposed.org/module/io.github.artifical0.fcmfix.coloros/)
@@ -47,10 +47,14 @@ GMS 推送相关的判定：
 2. 安装 APK（Releases 里的正式包，或按下文自行构建）。
 3. LSPosed 里启用模块，**只勾「系统框架」（`android`）**，不要勾别的应用。
 4. 重启手机（或重启 system_server）。
-5. 打开「FCMFix 荣耀」，确认状态页里能看到 `模块 1.0.35 已进入系统框架` 和一行行 `OK`。
+5. 打开「FCMFix 荣耀」，确认状态页里能看到 `模块 1.0.36 已进入系统框架` 和一行行 `OK`。
 
 默认「自动放行」打开：所有声明了 FCM 接收组件的应用都算放行应用，不用逐个勾。想收紧就关掉
 自动放行，只勾需要的应用。同签名覆盖安装即可升级。
+
+> **从旧包名升级**：1.0.36 起包名改为 `io.github.sfour1977.fcmfix`（为了上架 LSPosed 官方仓库），
+> 与旧包名 `com.honorfcm.fix` 是两个不同的应用，不能覆盖升级。请先卸载旧版，再安装本版，
+> 然后在 LSPosed 里重新启用模块并勾选「系统框架」，重启手机。
 
 ## 界面
 
@@ -114,13 +118,13 @@ python tools/check_apk.py          # 结构 / 清单 / 签名自检
 - 默认用 `keystore/honor-fcmfix.jks` 签名；本地没有时会自动生成一个（不入库，换密钥后需卸载重装）。
   用 `HONOR_FCMFIX_KEYSTORE` / `HONOR_FCMFIX_KS_ALIAS` / `HONOR_FCMFIX_KS_PASS` 可指定自己的密钥。
 - 只要未签名包：`UNSIGNED=1 python tools/build.py`。
-- 版本号只有一处：`app/src/main/java/com/honorfcm/fix/BuildInfo.java`。
+- 版本号只有一处：`app/src/main/java/io/github/sfour1977/fcmfix/BuildInfo.java`。
 - `python tools/verify_targets.py --firmware <固件解包目录>`：拿固件 dex 核对所有 hook 点是否仍存在。
 
 ## 目录
 
 ```
-app/src/main/java/com/honorfcm/fix/
+app/src/main/java/io/github/sfour1977/fcmfix/
   XposedInit.java        入口（assets/xposed_init）
   SystemHooks.java       装 hook + 等 context + 周期刷新受保护集合
   BroadcastHook.java     BroadcastController#broadcastIntentLocked：补 INCLUDE_STOPPED_PACKAGES
